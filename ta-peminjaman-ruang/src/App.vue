@@ -38,21 +38,146 @@ onMounted(() => {
 </script>
 
 <template>
-  <main style="max-width: 600px; margin: 40px auto; font-family: sans-serif; padding: 0 16px">
-  <h1>Sistem peminjaman Ruang</h1> 
-  <p><strong>Status Backend</strong> {{ statusAPI }}</p>
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <div>
+          <h1 class="title">Sistem Peminjaman Ruang</h1>
+          <p class="status">
+            Status Backend: <span class="badge-ok">{{ statusAPI }}</span>
+          </p>
+        </div>
+        <button @click="cekKoneksiDanAmbilData" :disabled="loading" class="btn">
+          {{ loading ? 'Memuat...' : 'Muat Ulang Data' }}
+        </button>
+      </header>
 
-  <button @click="cekKoneksiDanAmbilData" :disabled="loading" style="padding: 8px 14px; cursor:pointer"> 
-    {{ loading ? 'Memuat...' : 'Muat ulang data dari backend' }}
-  </button>
-
-  <hr style="margin: 20px 0;" />
-
-  <ul>
-    <li v-for="ruang in daftarRuangan" :key="ruang.id" style="margin-bottom: 8p;">
-      <strong>{{ ruang.nama }}</strong> -- {{ ruang.lokasi }} (kapasitas: {{ ruang.kapasitas }} orang)
-    </li>
-  </ul>
-
- </main>
+      <section>
+        <h2 class="section-title">Daftar Ruangan (Data dari Backend)</h2>
+        <ul class="room-list">
+          <li v-for="ruang in daftarRuangan" :key="ruang.id" class="room-item">
+            <div>
+              <strong class="room-name">{{ ruang.nama }}</strong>
+              <p v-if="ruang.lokasi" class="room-location">{{ ruang.lokasi }}</p>
+            </div>
+            <span class="capacity">Kapasitas: {{ ruang.kapasitas }} orang</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
 </template>
+
+<style scoped>
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.status {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+.badge-ok {
+  color: #059669;
+  font-weight: 600;
+}
+
+.btn {
+  padding: 10px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.room-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.room-name {
+  display: block;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.room-location {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.capacity {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+</style>
