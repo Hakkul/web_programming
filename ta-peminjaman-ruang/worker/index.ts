@@ -6,7 +6,7 @@ const server = new Hono()
 server.get('/api/testing', (c) => {
     return c.json({
         status: 'ok',
-        message: 'Backend hono aktiv'
+        message: 'Backend aktiv'
     })
 })
 
