@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import ruangApp from './routes/ruang.ts'
 
 const server = new Hono()
 
@@ -8,5 +9,7 @@ server.get('/api/testing', (c) => {
         message: 'Backend hono aktiv'
     })
 })
+
+server.route('/api/ruangan', ruangApp)
 
 export default server
