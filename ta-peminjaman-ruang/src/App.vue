@@ -5,7 +5,8 @@ interface Ruangan {
   id: number,
   nama: string,
   kapasitas: number,
-  lokasi: string
+  lokasi: string,
+  fasilitas: string
 }
 
 const statusAPI = ref<string>('mengecek koneksi....')
@@ -59,6 +60,7 @@ onMounted(() => {
             <div>
               <strong class="room-name">{{ ruang.nama }}</strong>
               <p v-if="ruang.lokasi" class="room-location">{{ ruang.lokasi }}</p>
+              <p v-if="ruang.fasilitas" class="fasilitas">fasilitas: {{ ruang.fasilitas}}</p>
             </div>
             <span class="capacity">Kapasitas: {{ ruang.kapasitas }} orang</span>
           </li>
@@ -167,6 +169,12 @@ onMounted(() => {
 }
 
 .room-location {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.fasilitas {
   font-size: 0.85rem;
   color: #64748b;
   margin-top: 2px;
