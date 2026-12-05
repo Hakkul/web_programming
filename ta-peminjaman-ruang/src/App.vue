@@ -1,6 +1,9 @@
+<!-- menandakan bahwa ini menggunakan typescript -->
 <script setup lang="ts">
+// mengimport fitur dari vue
 import { ref, onMounted } from 'vue'
 
+// label pengenal ts tentang bentuk data json dari backend
 interface Ruangan {
   id: number,
   nama: string,
@@ -9,10 +12,12 @@ interface Ruangan {
   fasilitas: string
 }
 
+// variable untuk frontend yang terhubung di backend
 const statusAPI = ref<string>('mengecek koneksi....')
 const daftarRuangan = ref<Ruangan[]>([])
 const loading = ref<boolean>(false)
 
+  // membuat fungsi yang terhubung ke backend
 async function cekKoneksiDanAmbilData() {
   loading.value = true
   try {
@@ -33,6 +38,7 @@ async function cekKoneksiDanAmbilData() {
 }
 }
 
+// Menjalankan fungsi di atas otomatis saat halaman pertama kali halaman selesai dimuat
 onMounted(() => {
   cekKoneksiDanAmbilData()
 })
