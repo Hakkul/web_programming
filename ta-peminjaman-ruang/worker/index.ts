@@ -1,8 +1,12 @@
+// mengimport backend hono
 import { Hono } from 'hono'
+// mengimport endpoint api dari ruang ts
 import ruangApp from './routes/ruang.ts'
 
+// variable untuk mengaktifkan hono
 const server = new Hono()
 
+// endpoint untuk testing
 server.get('/api/testing', (c) => {
     return c.json({
         status: 'ok',
@@ -10,6 +14,8 @@ server.get('/api/testing', (c) => {
     })
 })
 
+// untuk mengarahkan ke ruangApp yang telah di import
 server.route('/api/ruangan', ruangApp)
 
+// mengimport default hono, agar bisa berjalan
 export default server
