@@ -45,15 +45,20 @@ onMounted(() => {
 </script>
 
 <template>
+  <!-- pembungkus utama halaman -->
   <main class="container">
+    <!-- cartu utama di halaman -->
     <div class="card">
       <header class="card-header">
         <div>
           <h1 class="title">Sistem Peminjaman Ruang</h1>
           <p class="status">
+            <!-- {{ statusAPI }} menampilkan isi variable ref ke layar -->
             Status Backend: <span class="badge-ok">{{ statusAPI }}</span>
           </p>
         </div>
+        <!-- @click = saat tombol diklik, memanggil fungsi ambil data -->
+         <!-- :disabled =  memblokir button saat loading bernilai true -->
         <button @click="cekKoneksiDanAmbilData" :disabled="loading" class="btn">
           {{ loading ? 'Memuat...' : 'Muat Ulang Data' }}
         </button>
@@ -62,9 +67,12 @@ onMounted(() => {
       <section>
         <h2 class="section-title">Daftar Ruangan (Data dari Backend)</h2>
         <ul class="room-list">
+          <!-- v-for = mengulangi cetak pada element <li> sebanyak isi array daftarRuangan -->
+            <!-- :key = penanda unik tiap item agar Vue efisien saat memperbarui tampilan -->
           <li v-for="ruang in daftarRuangan" :key="ruang.id" class="room-item">
             <div>
               <strong class="room-name">{{ ruang.nama }}</strong>
+              <!-- v-if = elemen <p> ini hanya akan di tampilkan jika data ruang.lokasi ada isinya -->
               <p v-if="ruang.lokasi" class="room-location">{{ ruang.lokasi }}</p>
               <p v-if="ruang.fasilitas" class="fasilitas">fasilitas: {{ ruang.fasilitas}}</p>
             </div>
