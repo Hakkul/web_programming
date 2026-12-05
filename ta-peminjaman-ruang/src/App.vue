@@ -21,6 +21,8 @@ const loading = ref<boolean>(false)
 async function cekKoneksiDanAmbilData() {
   loading.value = true
   try {
+  // loading selama 1 detik 
+  await new Promise((resolve) => setTimeout(resolve, 1000))
   // Cek status backend
   const tes = await fetch('/api/testing')
   const dataTes = await tes.json()
