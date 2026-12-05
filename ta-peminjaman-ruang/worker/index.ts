@@ -17,5 +17,5 @@ server.get('/api/testing', (c) => {
 // untuk mengarahkan ke ruangApp yang telah di import
 server.route('/api/ruangan', ruangApp)
 
-// mengimport default hono, agar bisa berjalan
+// mengeksport default hono, agar bisa berjalan
 export default server
